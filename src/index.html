@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionnaire de Cargaisons</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#3B82F6',
+                        secondary: '#10B981'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <h1 class="text-2xl font-bold text-gray-900">Gestionnaire de Cargaisons</h1>
+                <div class="flex space-x-4">
+                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Système de Transport</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Section Création de Cargaison -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Créer une Cargaison</h2>
+                    
+                    <form id="cargaisonForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Type de Cargaison</label>
+                            <select id="typeCargaison" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">Sélectionner un type</option>
+                                <option value="routiere"> Routière</option>
+                                <option value="maritime"> Maritime</option>
+                                <option value="aerienne"> Aérienne</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Distance (km)</label>
+                            <input type="number" id="distance" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: 500" min="1">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Capacité (kg)</label>
+                            <input type="number" id="capacite" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500" placeholder="Ex: 1000" min="1">
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 transition-colors font-medium">
+                            Créer la Cargaison
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Section Ajout de Produit -->
+                <div class="bg-white rounded-lg shadow-sm border p-6 mt-6" id="produitSection" style="display: none;">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-6">Ajouter un Produit</h2>
+                    
+                    <form id="produitForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Type de Produit</label>
+                            <select id="typeProduit" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                                <option value="">Sélectionner un type</option>
+                                <option value="alimentaire"> Alimentaire</option>
+                                <option value="chimique"> Chimique</option>
+                                <option value="fragile"> Fragile</option>
+                                <option value="incassable">Incassable</option>
+                                <option value="materiel"> Matériel</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Libellé</label>
+                            <input type="text" id="libelle" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-green-500" placeholder="Ex: Pommes bio">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Poids (kg)</label>
+                            <input type="number" id="poids" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 focus:border-green-500" placeholder="Ex: 50" min="0.1" step="0.1">
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-md hover:bg-green-700 transition-colors font-medium">
+                            Ajouter le Produit
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Section Détails de la Cargaison -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-lg shadow-sm border p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-xl font-semibold text-gray-900">Détails de la Cargaison</h2>
+                        <div id="cargaisonInfo" class="text-sm text-gray-500">
+                            Aucune cargaison créée
+                        </div>
+                    </div>
+
+                    <!-- Informations de la cargaison -->
+                    <div id="cargaisonDetails" style="display: none;">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <div class="text-sm font-medium text-blue-600">Type</div>
+                                <div id="detailType" class="text-lg font-semibold text-blue-900">-</div>
+                            </div>
+                            <div class="bg-green-50 p-4 rounded-lg">
+                                <div class="text-sm font-medium text-green-600">Distance</div>
+                                <div id="detailDistance" class="text-lg font-semibold text-green-900">-</div>
+                            </div>
+                            <div class="bg-purple-50 p-4 rounded-lg">
+                                <div class="text-sm font-medium text-purple-600">Capacité</div>
+                                <div id="detailCapacite" class="text-lg font-semibold text-purple-900">-</div>
+                            </div>
+                        </div>
+
+                        <!-- Liste des produits -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-gray-900 mb-4">Produits Transportés</h3>
+                            <div id="listeProduits" class="space-y-3">
+                                <div class="text-gray-500 text-center py-8 border-2 border-dashed border-gray-200 rounded-lg">
+                                    Aucun produit ajouté
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calculs -->
+                        <div class="border-t pt-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-yellow-50 p-4 rounded-lg">
+                                    <div class="text-sm font-medium text-yellow-600">Frais de Base</div>
+                                    <div id="fraisBase" class="text-2xl font-bold text-yellow-900">0 F</div>
+                                </div>
+                                <div class="bg-red-50 p-4 rounded-lg">
+                                    <div class="text-sm font-medium text-red-600">Total à Payer</div>
+                                    <div id="totalPayer" class="text-2xl font-bold text-red-900">0 F</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages d'alerte -->
+    <div id="alertContainer" class="fixed top-4 right-4 z-50"></div>
+
+    <script type="module" src="/dist/app.js"></script>
+</body>
+</html>

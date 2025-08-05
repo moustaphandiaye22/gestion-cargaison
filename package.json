@@ -1,0 +1,15 @@
+{
+  "name": "gestionnaire-cargaisons",
+  "version": "1.0.0",
+  "description": "Système de gestion des cargaisons avec interface web",
+  "main": "dist/test.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.9.2"
+  }
+}
